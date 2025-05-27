@@ -245,6 +245,5 @@ document.addEventListener('DOMContentLoaded', () => {
         clickables.forEach(el => {
             el.setAttribute('dj-controls', '');
         });
-    }, 1000);
+    }, 2000);
 });
-
