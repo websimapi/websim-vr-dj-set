@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>VR DJ Set</title>
+    <meta name="description" content="Virtual Reality DJ Experience">
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.min.js"></script>
+    <script src="https://mixedreality.mozilla.org/ammo.js/builds/ammo.wasm.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/supermedium/superframe/components/environment/dist/aframe-environment-component.min.js"></script>
+</head>
+<body>
+    <a-scene 
+        vr-mode-ui="enabled: true" 
+        device-orientation-permission-ui="enabled: true"
+        background="color: #0a0a0a"
+        fog="type: linear; color: #0a0a0a; near: 20; far: 100">
+        
+        <a-assets>
+            <a-mixin id="controller-style" 
+                geometry="primitive: sphere; radius: 0.02" 
+                material="color: #ff3333; emissive: #ff3333; emissiveIntensity: 0.5">
+            </a-mixin>
+        </a-assets>
+
+        <!-- Environment -->
+        <a-entity environment="preset: starry; groundColor: #0a0a0a; grid: 1x1; gridColor: #333"></a-entity>
+        
+        <!-- Lighting -->
+        <a-light type="ambient" color="#404040" intensity="0.4"></a-light>
+        <a-light type="point" position="0 8 0" color="#ff6600" intensity="1.5"></a-light>
+        <a-light type="point" position="5 5 5" color="#0066ff" intensity="1"></a-light>
+        <a-light type="point" position="-5 5 5" color="#ff0066" intensity="1"></a-light>
+
+        <!-- DJ Booth -->
+        <a-entity id="dj-booth" position="0 0 -3">
+            <!-- Main DJ Table -->
+            <a-box position="0 1 0" 
+                   width="6" height="0.2" depth="2" 
+                   color="#222" 
+                   material="metalness: 0.8; roughness: 0.2">
+            </a-box>
+            
+            <!-- Deck 1 -->
+            <a-entity id="deck1" position="-1.5 1.15 0">
+                <a-cylinder radius="0.8" height="0.05" color="#333" 
+                           material="metalness: 0.9; roughness: 0.1">
+                </a-cylinder>
+                <a-cylinder id="vinyl1" radius="0.75" height="0.06" color="#1a1a1a" 
+                           position="0 0.01 0"
+                           animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 2000; pauseEvents: pause1; resumeEvents: play1">
+                </a-cylinder>
+                <a-text value="DECK 1" position="0 0.5 0" align="center" color="#ff3333" scale="2 2 2"></a-text>
+                
+                <!-- Deck 1 Controls -->
+                <a-entity position="0 0.2 0.5">
+                    <a-cylinder id="play1-btn" radius="0.15" height="0.05" color="#00ff00" 
+                               position="-0.5 0 0" class="clickable"
+                               material="emissive: #004400; emissiveIntensity: 0.3">
+                    </a-cylinder>
+                    <a-text value="PLAY" position="-0.5 0.1 0" align="center" scale="0.8 0.8 0.8"></a-text>
+                    
+                    <a-cylinder id="pause1-btn" radius="0.15" height="0.05" color="#ffaa00" 
+                               position="0 0 0" class="clickable"
+                               material="emissive: #442200; emissiveIntensity: 0.3">
+                    </a-cylinder>
+                    <a-text value="PAUSE" position="0 0.1 0" align="center" scale="0.8 0.8 0.8"></a-text>
+                    
+                    <a-cylinder id="stop1-btn" radius="0.15" height="0.05" color="#ff0000" 
+                               position="0.5 0 0" class="clickable"
+                               material="emissive: #440000; emissiveIntensity: 0.3">
+                    </a-cylinder>
+                    <a-text value="STOP" position="0.5 0.1 0" align="center" scale="0.8 0.8 0.8"></a-text>
+                </a-entity>
+                
+                <!-- Volume Slider 1 -->
+                <a-box id="volume1-slider" position="0 0.15 -0.5" 
+                       width="0.1" height="0.3" depth="0.1" 
+                       color="#666" class="slider">
+                </a-box>
+                <a-text value="VOL" position="0 -0.1 -0.5" align="center" scale="0.6 0.6 0.6"></a-text>
+            </a-entity>
+
+            <!-- Deck 2 -->
+            <a-entity id="deck2" position="1.5 1.15 0">
+                <a-cylinder radius="0.8" height="0.05" color="#333" 
+                           material="metalness: 0.9; roughness: 0.1">
+                </a-cylinder>
+                <a-cylinder id="vinyl2" radius="0.75" height="0.06" color="#1a1a1a" 
+                           position="0 0.01 0"
+                           animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 2000; pauseEvents: pause2; resumeEvents: play2">
+                </a-cylinder>
+                <a-text value="DECK 2" position="0 0.5 0" align="center" color="#3333ff" scale="2 2 2"></a-text>
+                
+                <!-- Deck 2 Controls -->
+                <a-entity position="0 0.2 0.5">
+                    <a-cylinder id="play2-btn" radius="0.15" height="0.05" color="#00ff00" 
+                               position="-0.5 0 0" class="clickable"
+                               material="emissive: #004400; emissiveIntensity: 0.3">
+                    </a-cylinder>
+                    <a-text value="PLAY" position="-0.5 0.1 0" align="center" scale="0.8 0.8 0.8"></a-text>
+                    
+                    <a-cylinder id="pause2-btn" radius="0.15" height="0.05" color="#ffaa00" 
+                               position="0 0 0" class="clickable"
+                               material="emissive: #442200; emissiveIntensity: 0.3">
+                    </a-cylinder>
+                    <a-text value="PAUSE" position="0 0.1 0" align="center" scale="0.8 0.8 0.8"></a-text>
+                    
+                    <a-cylinder id="stop2-btn" radius="0.15" height="0.05" color="#ff0000" 
+                               position="0.5 0 0" class="clickable"
+                               material="emissive: #440000; emissiveIntensity: 0.3">
+                    </a-cylinder>
+                    <a-text value="STOP" position="0.5 0.1 0" align="center" scale="0.8 0.8 0.8"></a-text>
+                </a-entity>
+                
+                <!-- Volume Slider 2 -->
+                <a-box id="volume2-slider" position="0 0.15 -0.5" 
+                       width="0.1" height="0.3" depth="0.1" 
+                       color="#666" class="slider">
+                </a-box>
+                <a-text value="VOL" position="0 -0.1 -0.5" align="center" scale="0.6 0.6 0.6"></a-text>
+            </a-entity>
+
+            <!-- Crossfader -->
+            <a-entity position="0 1.2 0.3">
+                <a-box position="0 0 0" width="2" height="0.1" depth="0.2" color="#444"></a-box>
+                <a-box id="crossfader" position="0 0.05 0" 
+                       width="0.3" height="0.15" depth="0.25" 
+                       color="#ff6600" class="slider"
+                       material="emissive: #442200; emissiveIntensity: 0.5">
+                </a-box>
+                <a-text value="CROSSFADER" position="0 -0.15 0" align="center" scale="1 1 1"></a-text>
+            </a-entity>
+
+            <!-- File Upload Interface -->
+            <a-entity position="0 2.5 0">
+                <a-plane width="4" height="1.5" color="#1a1a1a" 
+                         material="opacity: 0.9">
+                </a-plane>
+                <a-text value="VR DJ CONTROLLER" position="0 0.5 0.01" align="center" 
+                        color="#ffffff" scale="3 3 3" font="kelsonsans"></a-text>
+                <a-text value="Load tracks using the web interface" position="0 0 0.01" align="center" 
+                        color="#cccccc" scale="1.5 1.5 1.5"></a-text>
+                <a-text value="Use VR controllers to interact with DJ equipment" position="0 -0.3 0.01" align="center" 
+                        color="#cccccc" scale="1.2 1.2 1.2"></a-text>
+            </a-entity>
+        </a-entity>
+
+        <!-- Audio Visualizer -->
+        <a-entity id="visualizer" position="0 3 -8">
+            <a-entity id="bars-container"></a-entity>
+        </a-entity>
+
+        <!-- VR Camera Rig -->
+        <a-entity id="rig" 
+                  movement-controls="fly: false; constrainToNavMesh: false"
+                  position="0 1.6 2">
+            <a-camera 
+                look-controls="pointerLockEnabled: true"
+                wasd-controls="acceleration: 15"
+                position="0 0 0">
+            </a-camera>
+            
+            <!-- VR Controllers -->
+            <a-entity id="leftHand" 
+                      hand-controls="hand: left; handModelStyle: lowPoly; color: #ffaa66"
+                      laser-controls="hand: left"
+                      raycaster="objects: .clickable, .slider"
+                      line="color: red; opacity: 0.75">
+            </a-entity>
+            
+            <a-entity id="rightHand" 
+                      hand-controls="hand: right; handModelStyle: lowPoly; color: #ffaa66"
+                      laser-controls="hand: right"
+                      raycaster="objects: .clickable, .slider"
+                      line="color: red; opacity: 0.75">
+            </a-entity>
+        </a-entity>
+    </a-scene>
+
+    <!-- Web Interface Overlay -->
+    <div id="ui-overlay" style="position: fixed; top: 20px; left: 20px; z-index: 1000; background: rgba(0,0,0,0.8); padding: 20px; border-radius: 10px; color: white; font-family: Arial, sans-serif; max-width: 400px;">
+        <h2 style="margin-top: 0; color: #ff6600;">VR DJ Controller</h2>
+        
+        <div style="margin-bottom: 20px;">
+            <h3>Load Track to Deck 1:</h3>
+            <input type="file" id="file1" accept="audio/*" style="margin-bottom: 10px; width: 100%;">
+            <input type="text" id="url1" placeholder="Or enter audio URL..." style="width: 100%; padding: 5px; margin-bottom: 5px;">
+            <button onclick="loadTrack(1)" style="background: #ff3333; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Load to Deck 1</button>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <h3>Load Track to Deck 2:</h3>
+            <input type="file" id="file2" accept="audio/*" style="margin-bottom: 10px; width: 100%;">
+            <input type="text" id="url2" placeholder="Or enter audio URL..." style="width: 100%; padding: 5px; margin-bottom: 5px;">
+            <button onclick="loadTrack(2)" style="background: #3333ff; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Load to Deck 2</button>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <h3>Master Volume:</h3>
+            <input type="range" id="master-volume" min="0" max="100" value="70" style="width: 100%;">
+        </div>
+        
+        <div>
+            <small style="color: #aaa;">
+                • Click and drag to look around<br>
+                • WASD keys to move in desktop mode<br>
+                • Use VR controllers to interact with DJ equipment<br>
+                • Enter VR mode for full experience
+            </small>
+        </div>
+    </div>
+
+    <script src="dj-controller.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
